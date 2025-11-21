@@ -35,7 +35,7 @@ def geocode_census(lat, lon):
     county_str = geocoded_info['result']['geographies']['Counties'][0]['BASENAME'] # string version of county
 
     # tiger query for finding neighboring census tracts
-    tiger_url = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Tracts_Blocks/MapServer/2/query"
+    tiger_url = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Tracts_Blocks/MapServer/1/query"
 
     tract_radius = 0
     nearby_tracts = []
@@ -81,22 +81,28 @@ def update_sheet_with_census():
         if col not in df.columns:
             df[col] = ""
     
+    rows_processed = 0
+    max_rows = 20 # cap for testing
+
     for idx, row in df.iterrows():
-        lat = row["latitude_measure"]
-        lon = row["longitude_measure"]
+        if rows_processed >= max_rows:
+            break
+        if row.get("census_geoid") not in (None, "", "N/A"):
+            continue
+
+        lat = row["latitude"]
+        lon = row["longitude"]
 
         # skip empty coords
         if lat in ("", "N/A", None) or lon in ("", "N/A", None):
             continue 
 
-        if df.at[idx, "census_geoid"]:
-            continue 
-        
         try:
             geo_id, neighbors, state_str, state, county_str, county = geocode_census(lat, lon)
             df.at[idx, "census_geoid"] = geo_id 
             df.at[idx, "neighboring_tracts"] = ", ".join(neighbors)
             df.at[idx, "county"] = county_str 
+            rows_processed += 1
         except Exception as e:
             continue
 
