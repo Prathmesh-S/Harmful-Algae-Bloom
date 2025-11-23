@@ -37,28 +37,48 @@ def geocode_census(lat, lon):
     # tiger query for finding neighboring census tracts
     tiger_url = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Tracts_Blocks/MapServer/1/query"
 
-    tract_radius = 0
-    nearby_tracts = []
-    while len(nearby_tracts) < 2:
-        tract_radius += 10 # increment tract radius, starts at 10 initially
-        nearby_tracts.clear() # clearing the list so no duplicate tracts 
+    search_radius = 1000 # start with radius of 1000
+    radius_incr = 500 # increment by 500 each iteration
+    max_radius = 100000 
+    neighboring_tract_set = set() # set to make sure there are no duplicate census tracts
+
+    while len(neighboring_tract_set) < 2 and search_radius < max_radius:
         params = {
             "geometry": json.dumps({"x": lon, "y": lat}),
-            "geometryType": "esriGeometryPoint", # sending a coordinate point as geometry info
-            "inSR": 4326,  # spatial reference system (coordinate system) - WGS84 
-            "spatialRel": "esriSpatialRelIntersects", # defines the spatial relationship 
-            "distance": tract_radius, # can choose radius of the cluster, start at 10 then increment 
-            "units": "esriSRUnit_Meter", # unit of measurement for distance
+            "geometryType": "esriGeometryPoint",
+            "inSR": 4326,
+            "spatialRel": "esriSpatialRelIntersects", 
+            "distance": search_radius, 
+            "units": "esriSRUnit_Meter", 
             "outFields": "GEOID",
             "returnGeometry": "false",
             "f": "json"
         }
 
-        # appending the neighboring census tracts into a list
-        tiger_info = requests.get(tiger_url, params=params).json()
-        for f in tiger_info.get("features", []):
-            if "attributes" in f and "GEOID" in f["attributes"]:
-                nearby_tracts.append(f["attributes"]["GEOID"])
+        try:
+            tiger_info = requests.get(tiger_url, params=params).json()
+            
+            # process returns features (11-digit tracts or 15-digit blocks)
+            for f in tiger_info.get("features", []):
+                if "attributes" in f and "GEOID" in f["attributes"]:
+                    full_geoid = f["attributes"]["GEOID"]
+                    
+                    # truncate to the 11-digit Census Tract GEOID
+                    # this handles both 11-digit tract and 15-digit block IDs
+                    if len(full_geoid) >= 11:
+                        tract_geoid = full_geoid[:11] 
+                        
+                        # only add it to the set if it is not the starting tract
+                        if tract_geoid != geo_id:
+                            neighboring_tract_set.add(tract_geoid)
+        except Exception as e:
+            print(f"Error fetching data at radius {search_radius}m: {e}")
+            # if there's an error, break the loop 
+            break
+        
+        search_radius += radius_incr
+    
+    nearby_tracts = list(neighboring_tract_set)
     
     info = [geo_id, nearby_tracts, state_str, state, county_str, county]
     print(info)
