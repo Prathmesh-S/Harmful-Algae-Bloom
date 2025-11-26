@@ -1,0 +1,11 @@
+#Requirements.txt for the HAB aggregation scripts
+
+requests==2.32.5
+pandas==2.3.3
+gspread==6.2.1
+google-auth==2.41.1
+google-auth-oauthlib==1.2.2
+google-auth-httplib2==0.2.0
+playwright==1.56.0
+pyproj==3.7.2
+
