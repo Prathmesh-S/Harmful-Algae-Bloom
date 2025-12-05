@@ -2,6 +2,8 @@
 
 **Team:** Prathmesh Sonawane (CS '26), Riddhi Kasralikar (CS '27), Shrey Jain (CS '26), Srushti Karve (DS '27), Sukie Zhang (CS '26)
 
+![Algae Project Poster](/Images/AlgaePoster.png)
+
 ## 🌊 Project Mission
 
 The long-term goal of this initiative is to build a comprehensive warning system for **Harmful Algae Blooms (HABs)** by tracking their relationship with **Combined Sewer Overflows (CSOs)** and nonpoint source pollution. 
