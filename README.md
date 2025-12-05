@@ -75,6 +75,10 @@ This project is transferred to the next cohort with the following recommendation
 4.  **Real-Time Alerting/Monitoring:** Create a pipeline that routinely monitors the location of new CSOs (that are already being collected) using our HAB Analysis CLI. If this pipeline finds increasing amounts of algae concentration, it may automatically alert the area as being prone to a HAB formation.
 5.  **Create a Website** Create a map UI interface that presents all of our CSO/HAB data using their lat/long cords.
 
+See the **Knowledge Transfer Sheet** here:  
+[Knowledge Transfer Sheet](https://docs.google.com/document/d/1KaFLLust9WRe3DXIckw1D9ZCZ0iOcnBqg2HzKA8pfNQ/edit?tab=t.0)
+
+
 ---
 
 ## 👥 Team & Stakeholders
