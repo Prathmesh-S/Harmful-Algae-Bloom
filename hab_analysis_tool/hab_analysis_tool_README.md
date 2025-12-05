@@ -2,20 +2,20 @@
 
 A command-line tool for tracking and analyzing Harmful Algal Blooms (HABs) using satellite imagery and machine learning.
 
-## 📖 Overview
+## Overview
 
 This tool uses [CyFi](https://cyfi.drivendata.org/) (Cyanobacteria Finder) to analyze Sentinel-2 satellite imagery and detect harmful algal blooms in small, inland water bodies. It provides automated detection, severity classification, and trend analysis to help water quality managers make informed decisions about public health warnings and resource allocation.
 
-## ✨ Features
+## Features
 
-- 🛰️ **Satellite-based Analysis**: Uses Sentinel-2 imagery via CyFi's machine learning models
-- 📊 **Automated Detection**: Identifies cyanobacteria blooms with density estimates (cells/mL)
-- 🚦 **WHO-based Severity Classification**: Low, moderate, and high risk levels
-- 📈 **Trend Analysis**: Tracks bloom progression over time
-- 📉 **Visualizations**: Creates charts showing bloom timeline and severity
-- 🔄 **Batch Processing**: Analyze multiple dates with a single command
+- **Satellite-based Analysis**: Uses Sentinel-2 imagery via CyFi's machine learning models
+- **Automated Detection**: Identifies cyanobacteria blooms with density estimates (cells/mL)
+- **WHO-based Severity Classification**: Low, moderate, and high risk levels
+- **Trend Analysis**: Tracks bloom progression over time
+- **Visualizations**: Creates charts showing bloom timeline and severity
+- **Batch Processing**: Analyze multiple dates with a single command
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Installation
 
@@ -67,7 +67,7 @@ BLOOM ANALYSIS
       Peak: 87,543 cells/mL on 2023-08-15
 ```
 
-## 📋 Command-Line Arguments
+## Command-Line Arguments
 
 ### Required Arguments
 - `--lat` - Latitude of the water body (decimal degrees)
@@ -82,7 +82,7 @@ BLOOM ANALYSIS
 - `--output` - Custom output directory (default: auto-generated timestamp)
 - `--no-viz` - Skip chart generation
 
-## 💡 Usage Examples
+## Usage Examples
 
 ### Example 1: Weekly Analysis (Default)
 ```bash
@@ -103,7 +103,7 @@ python hab_analysis.py \
   --interval 3
 ```
 
-## 📊 Understanding the Output
+## Understanding the Output
 
 ### Severity Levels (WHO Guidelines)
 
@@ -125,7 +125,7 @@ hab_analysis_20241201_143022/
 └── analysis.png          # Visualization chart
 ```
 
-## 🔬 How It Works
+## How It Works
 
 1. **Date Generation**: Creates sample points at specified intervals
 2. **Satellite Retrieval**: CyFi downloads Sentinel-2 imagery for each date/location
@@ -134,7 +134,7 @@ hab_analysis_20241201_143022/
 5. **Trend Analysis**: Identifies increasing, decreasing, or stable patterns
 6. **Visualization**: Generates charts showing bloom progression
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### "CyFi not found"
 ```bash
@@ -170,7 +170,7 @@ conda install -c conda-forge cyfi -y
 pip install matplotlib
 ```
 
-## 📖 References
+## References
 
 ### CyFi
 - **Documentation**: https://cyfi.drivendata.org/
