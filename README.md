@@ -24,8 +24,9 @@ We developed a modular suite of tools handling data aggregation, spatial analysi
 ### 1. Federal Data Aggregation Pipeline (Infrastructure)
 **Lead:** Prathmesh Sonawane
 
-There is no single federal API for real-time HAB data. Thus, we build our very own solution. 
-* **What it does:** Daily automation scripts scrape HAB data from ~22 state websites (using ArcGIS API Endpoints and Playwright) and push federal CSO data (via EPA Echo) to a central Google Sheet database.
+There is no single federal API for real-time HAB data. Thus, we built our very own solution. 
+* **What it does:** Daily automation scripts scrape HAB data from ~22 state websites (using ArcGIS API Endpoints and Playwright) and push federal CSO data (via EPA Echo) to a central [Google Sheet database](https://docs.google.com/spreadsheets/d/16JARUd3E5IpiKIMtDYHCzOBKNq6rBb3Xv5PVOaCljug/edit?gid=425645292#gid=425645292).
+
 * **Tech:** Python, Docker, Google Cloud Run (Scheduled daily at 9:00 AM EST).
 * **Result:** A continuously updated dataset that serves as the "source of truth" for the rest of the project's analysis tools.
 
@@ -76,9 +77,6 @@ This project is transferred to the next cohort with the following recommendation
 2.  **Expand State HAB Aggregation:** As more states decide to publish their HAB data, the HAB aggregator should be ammended to include them.
 4.  **Real-Time Alerting/Monitoring:** Create a pipeline that routinely monitors the location of new CSOs (that are already being collected) using our HAB Analysis CLI. If this pipeline finds increasing amounts of algae concentration, it may automatically alert the area as being prone to a HAB formation.
 5.  **Create a Website** Create a map UI interface that presents all of our CSO/HAB data using their lat/long cords.
-
-See the **Knowledge Transfer Sheet** here:  
-[Knowledge Transfer Sheet](https://docs.google.com/document/d/1KaFLLust9WRe3DXIckw1D9ZCZ0iOcnBqg2HzKA8pfNQ/edit?tab=t.0)
 
 
 ---
